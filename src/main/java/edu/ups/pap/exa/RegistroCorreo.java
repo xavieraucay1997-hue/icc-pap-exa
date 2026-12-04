@@ -5,9 +5,9 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
-    private static final Pattern PATRON_LOCAL = Pattern.compile("^")
     private final Registro siguiente;
+    private static final Pattern patronLocal = Pattern.compile("^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9]?$");
+    // private static final Solicitud correo;
 
     public RegistroCorreo(Registro siguiente) {
         // TODO
@@ -25,23 +25,34 @@ public final class RegistroCorreo implements Registro {
     @Override
     public boolean registrar(Solicitud solicitud) {
         // TODO
-        if(solicitud = null || esCorreoValido(solicitud.correo())){
-            if(correo ==null || correo.isEmpty()){
-                return false;
-            }
-            int arroba = correo.indexOf("@");
-            if(arroba <= 0 || arroba!=correo.lastIndexof("@"))
-    
-        }
-       // return siguiente.registrar(solicitud)
-        
-
-
-        if(!PATRON_LOCAL.matcher(local).matches()){
-            return false;
-        }
-
-        Set<String> permitidos = ConfiguracionRegistro.obtenerInstancia().dominiosPermitidos();
-        return permitidos.contains(dominio);
+        /*
+         * if(solicitud == null || correoValido(solicitud.correo())){
+         * if(correo == null || correo.isEmpty()){
+         * return false;
+         * }
+         * int arroba = siguiente.indexOf("@");
+         * if(arroba <= 0 || arroba != correo()){
+         * return false;
+         * }
+         * String local = correo.subString(0, arroba);
+         * String dominio = correo.subString(arroba+ 1).toLowerCase();
+         * 
+         * }
+         * 
+         * 
+         * 
+         * 
+         * CharSequence local;
+         * if(!patronLocal.matcher(local).matches()){
+         * return false;
+         * }
+         * 
+         * Set<String> permitidos =
+         * ConfiguracionRegistro.obtenerInstancia().dominiosPermitidos();
+         * Object dominio;
+         * return permitidos.contains(dominio);
+         * }
+         */
+        return false;
     }
 }

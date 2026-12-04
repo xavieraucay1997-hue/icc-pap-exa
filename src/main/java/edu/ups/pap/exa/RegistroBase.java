@@ -1,12 +1,12 @@
 package edu.ups.pap.exa;
 
 public final class RegistroBase implements Registro {
-    public RegistroBase(){
+    public RegistroBase() {
     }
 
     @Override
     public boolean registrar(Solicitud solicitud) {
         // TODO
-        return solicitud != null && solicitud.codigo()!= null && !solicitud.isBlank();
+        return solicitud != null && solicitud.codigo() != null && !solicitud.isBlank();
     }
 }
